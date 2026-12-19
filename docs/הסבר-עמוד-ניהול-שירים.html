@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>מדריך: עמוד ניהול השירים — הסבר צעד אחר צעד</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #6d28d9;
+    --accent-soft: #ede9fe;
+    --green: #047857;
+    --green-soft: #d1fae5;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --code-bg: #1e1b2e;
+    --code-ink: #e9e6f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Arial Hebrew', 'Noto Sans Hebrew', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 60%, #a78bfa 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 40px 36px;
+    margin-bottom: 36px;
+    box-shadow: 0 18px 40px -18px rgba(76, 29, 149, .55);
+  }
+  header.hero .tag {
+    display: inline-block;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    letter-spacing: .3px;
+  }
+  header.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.3; }
+  header.hero p { margin: 0; opacity: .92; font-size: 16px; max-width: 640px; }
+
+  .grid-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 40px; }
+  .file-chip { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .file-chip .name { font-family: 'Consolas', monospace; direction: ltr; text-align: left; font-size: 13px; color: var(--accent); font-weight: 700; word-break: break-all; }
+  .file-chip .role { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .file-chip .badge { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 9px; margin-top: 9px; font-weight: 700; }
+  .badge.new { background: var(--green-soft); color: var(--green); }
+  .badge.edit { background: var(--amber-soft); color: var(--amber); }
+
+  section.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px; margin-bottom: 22px; box-shadow: 0 6px 24px -20px rgba(0,0,0,.5); }
+  section.step h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 21px; }
+  .num { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: 16px; }
+  .step .why { margin: 6px 0 18px; color: var(--muted); font-size: 15px; }
+  .pathline { font-family: 'Consolas', monospace; direction: ltr; text-align: left; background: #f3f4f6; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; color: #374151; margin-bottom: 14px; word-break: break-all; }
+
+  pre { background: var(--code-bg); color: var(--code-ink); border-radius: 12px; padding: 18px 20px; overflow-x: auto; direction: ltr; text-align: left; font-family: 'Consolas', 'Courier New', monospace; font-size: 13.2px; line-height: 1.65; margin: 0 0 16px; }
+  code.inline { font-family: 'Consolas', monospace; direction: ltr; background: #f3f4f6; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; color: #7c2d12; display: inline-block; }
+  .comment { color: #9ca3af; }
+  .kw { color: #c084fc; }
+  .str { color: #86efac; }
+  .fn { color: #7dd3fc; }
+
+  .callout { border-radius: 12px; padding: 14px 18px; font-size: 14.5px; margin: 16px 0; border-right: 4px solid; }
+  .callout.info { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
+  .callout.good { background: var(--green-soft); border-color: var(--green); color: #064e3b; }
+  .callout.warn { background: var(--amber-soft); border-color: var(--amber); color: #78350f; }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  ul.clean { padding-right: 20px; margin: 10px 0; }
+  ul.clean li { margin-bottom: 8px; }
+
+  table.map { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  table.map th, table.map td { border: 1px solid var(--line); padding: 9px 12px; text-align: right; }
+  table.map th { background: #f9fafb; font-size: 13px; color: var(--muted); }
+  table.map td code { font-family: 'Consolas', monospace; direction: ltr; display: inline-block; font-size: 12.5px; color: var(--accent); }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; }
+  .flow .box { background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; }
+  .flow .arrow { color: var(--muted); font-size: 18px; }
+
+  .kbd { background: #1f2937; color: #f9fafb; border-radius: 6px; padding: 1px 8px; font-size: 12.5px; font-family: 'Consolas', monospace; }
+
+  footer.note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 36px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag">פרויקט: ספריית השירים</span>
+    <h1>עמוד ניהול השירים — מה בניתי ולמה</h1>
+    <p>מדריך קצר וברור שמסביר כל צעד: אילו קבצים נוצרו, מה האחריות של כל חלק, ולמה כתבתי את הקוד בדיוק כך. קריאה אחת — והחומר ברור.</p>
+  </header>
+
+  <!-- ===== סקירת קבצים ===== -->
+  <div class="grid-overview">
+    <div class="file-chip">
+      <div class="name">src/types/song.ts</div>
+      <div class="role">הגדרת טיפוס השיר</div>
+      <div class="badge new">קובץ חדש</div>
+    </div>
+    <div class="file-chip">
+      <div class="name">src/Data/songsMockData.ts</div>
+      <div class="role">נתוני דמה — מערך שירים</div>
+      <div class="badge new">קובץ חדש</div>
+    </div>
+    <div class="file-chip">
+      <div class="name">src/components/songs/SongsManagementTable.tsx</div>
+      <div class="role">קומפוננטת הטבלה</div>
+      <div class="badge new">קובץ חדש</div>
+    </div>
+    <div class="file-chip">
+      <div class="name">src/pages/SongsManagementPage.tsx</div>
+      <div class="role">עמוד הניהול — State ופעולות</div>
+      <div class="badge new">קובץ חדש</div>
+    </div>
+    <div class="file-chip">
+      <div class="name">src/App.tsx</div>
+      <div class="role">ניווט בין דף הבית לעמוד הניהול</div>
+      <div class="badge edit">קובץ שנערך</div>
+    </div>
+    <div class="file-chip">
+      <div class="name">src/components/layout/Navbar.tsx</div>
+      <div class="role">הוספת קישור "ניהול שירים"</div>
+      <div class="badge edit">קובץ שנערך</div>
+    </div>
+  </div>
+
+  <!-- ===== שלב 1 ===== -->
+  <section class="step">
+    <h2><span class="num">1</span> התקנת קומפוננטת הטבלה של shadcn/ui</h2>
+    <p class="why">קודם כל מורידים את הקומפוננטה של הטבלה. הפקודה מוסיפה קובץ מוכן לפרויקט, לא מתקינה חבילה חיצונית.</p>
+    <pre>npx shadcn@latest add table</pre>
+    <div class="pathline">src/components/ui/table.tsx</div>
+    <p>הקומפוננטה חושפת כלים קטנים ובנויים היטב: <code class="inline">Table</code>, <code class="inline">TableHeader</code>, <code class="inline">TableBody</code>, <code class="inline">TableRow</code>, <code class="inline">TableHead</code>, <code class="inline">TableCell</code>. כל אחד מהם הוא בעצם תגית HTML (<code class="inline">table</code>, <code class="inline">thead</code>, <code class="inline">tbody</code>…) עם עיצוב Tailwind אחיד. כך אני לא בונה טבלה מאפס — רק מרכיבה אותה.</p>
+  </section>
+
+  <!-- ===== שלב 2 ===== -->
+  <section class="step">
+    <h2><span class="num">2</span> הגדרת טיפוס השיר — Types</h2>
+    <p class="why">לפני שמייצרים נתונים, מגדירים "מה זה שיר". כך TypeScript יודע בכל מקום בתוכנית אילו שדות קיימים ומזהיר אם יש שגיאה.</p>
+    <div class="pathline">src/types/song.ts</div>
+    <pre><span class="kw">export type</span> Song = {
+  id: <span class="kw">number</span>;
+  title: <span class="kw">string</span>;
+  performer: <span class="kw">string</span>;
+  category: <span class="kw">string</span>;
+  description: <span class="kw">string</span>;
+  image: <span class="kw">string</span>;
+};</pre>
+    <div class="callout info">
+      <strong>למה <code class="inline">type</code> ולא <code class="inline">interface</code>?</strong>
+      לשניהם אותה תוצאה במקרה הזה. <code class="inline">type</code> מתאים כשרוצים "צורת מידע" פשוטה, וזה מה שיש לנו כאן.
+    </div>
+  </section>
+
+  <!-- ===== שלב 3 ===== -->
+  <section class="step">
+    <h2><span class="num">3</span> יצירת נתוני דמה — Mock Data</h2>
+    <p class="why">קובץ נפרד עם מערך של שירים, המדמה מה שהשרת יחזיר בעתיד. כרגע המידע מקומי בלבד.</p>
+    <div class="pathline">src/Data/songsMockData.ts</div>
+    <pre><span class="kw">import type</span> { Song } <span class="kw">from</span> <span class="str">"@/types/song"</span>;
+
+<span class="kw">export const</span> songsMockData: Song[] = [
+  {
+    id: 1,
+    title: <span class="str">"ניגון של שבת"</span>,
+    performer: <span class="str">"אברהם פריד"</span>,
+    category: <span class="str">"ניגונים"</span>,
+    description: <span class="str">"ניגון ותיק שהתקבל בתפוצות ישראל…"</span>,
+    image: songImage1,
+  },
+  <span class="comment">// … ועוד חמישה שירים בדיוק באותו מבנה</span>
+];</pre>
+    <ul class="clean">
+      <li>הקובץ מגדיר <strong>6 פריטים</strong> (הדרישה הייתה לפחות 5).</li>
+      <li>לכל פריט <code class="inline">id</code> ייחודי — זה מה שיאפשר מחיקה מדויקת.</li>
+      <li>החיפוי <code class="inline">: Song[]</code> מבטיח שהמערך תואם לטיפוס שהגדרנו בשלב 2.</li>
+    </ul>
+  </section>
+
+  <!-- ===== שלב 4 ===== -->
+  <section class="step">
+    <h2><span class="num">4</span> קומפוננטת הטבלה — תצוגה בלבד</h2>
+    <p class="why">החלק הזה <em>לא</em> מנהל את הנתונים. הוא מקבל אותם מבחוץ דרך Props ומציג. הוא גם מקבל פונקציית מחיקה ומפעיל אותה.</p>
+    <div class="pathline">src/components/songs/SongsManagementTable.tsx</div>
+    <pre><span class="kw">type</span> SongsManagementTableProps = {
+  songs: Song[];
+  onDeleteSong: (id: <span class="kw">number</span>) => <span class="kw">void</span>;
+};
+
+<span class="kw">export default function</span> <span class="fn">SongsManagementTable</span>({ songs, onDeleteSong }: SongsManagementTableProps) {
+  <span class="kw">return</span> (
+    &lt;Table&gt;
+      &lt;TableHeader&gt;
+        &lt;TableRow&gt;
+          &lt;TableHead&gt;שם השיר&lt;/TableHead&gt;
+          &lt;TableHead&gt;מבצע&lt;/TableHead&gt;
+          &lt;TableHead&gt;קטגוריה&lt;/TableHead&gt;
+          &lt;TableHead&gt;תיאור&lt;/TableHead&gt;
+          &lt;TableHead&gt;פעולות&lt;/TableHead&gt;
+        &lt;/TableRow&gt;
+      &lt;/TableHeader&gt;
+
+      &lt;TableBody&gt;
+        {songs.<span class="fn">map</span>((song) =&gt; (
+          &lt;TableRow key={song.id}&gt;
+            &lt;TableCell&gt;{song.title}&lt;/TableCell&gt;
+            &lt;TableCell&gt;{song.performer}&lt;/TableCell&gt;
+            &lt;TableCell&gt;{song.category}&lt;/TableCell&gt;
+            &lt;TableCell&gt;{song.description}&lt;/TableCell&gt;
+            &lt;TableCell&gt;
+              &lt;Button onClick={() =&gt; <span class="fn">onDeleteSong</span>(song.id)}&gt;
+                &lt;Trash2 /&gt;
+              &lt;/Button&gt;
+            &lt;/TableCell&gt;
+          &lt;/TableRow&gt;
+        ))}
+      &lt;/TableBody&gt;
+    &lt;/Table&gt;
+  );
+}</pre>
+    <div class="callout info">
+      <strong>למה <code class="inline">key={song.id}</code>?</strong>
+      React צריך לדעת איזו שורה היא איזו כשהרשימה משתנה. שימוש במזהה הייחודי (ולא באינדקס) מונע באגים של "שורה שנמחקה אבל מוצגת אחרת".
+    </div>
+    <div class="callout info">
+      <strong>למה הקומפוננטה לא מוחקת בעצמה?</strong>
+      כי הנתונים חיים ב-State של העמוד. אם הטבלה תשנה אותם, נאבד מקור אמת אחד. לכן היא "מדווחת" למעלה דרך <code class="inline">onDeleteSong(song.id)</code>, והעמוד מחליט מה לעשות.
+    </div>
+  </section>
+
+  <!-- ===== שלב 5 ===== -->
+  <section class="step">
+    <h2><span class="num">5</span> עמוד הניהול — ניהול State ופעולת בחיקה</h2>
+    <p class="why">זה הלב. העמוד מחזיק את רשימת השירים, מחשב את מספר הפריטים, ומבצע את המחיקה.</p>
+    <div class="pathline">src/pages/SongsManagementPage.tsx</div>
+    <pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">"react"</span>;
+<span class="kw">import</span> { songsMockData } <span class="kw">from</span> <span class="str">"@/Data/songsMockData"</span>;
+
+<span class="kw">export default function</span> <span class="fn">SongsManagementPage</span>() {
+  <span class="comment">// 1. ה-State מאותחל מנתוני הדמה</span>
+  <span class="kw">const</span> [songs, setSongs] = <span class="fn">useState</span>&lt;Song[]&gt;(songsMockData);
+
+  <span class="comment">// 2. מחיקה לפי id — לא משנים את המערך ישירות</span>
+  <span class="kw">const</span> <span class="fn">handleDeleteSong</span> = (id: <span class="kw">number</span>) =&gt; {
+    setSongs((prevSongs) =&gt;
+      prevSongs.<span class="fn">filter</span>((song) =&gt; song.id !== id)
+    );
+  };
+
+  <span class="kw">return</span> (
+    &lt;section dir=<span class="str">"rtl"</span>&gt;
+      &lt;h1&gt;ניהול שירים&lt;/h1&gt;
+
+      <span class="comment">{/* כפתור הוספה — מעוצב בלבד, ללא מימוש */}</span>
+      &lt;Button&gt;&lt;Plus /&gt; שיר חדש&lt;/Button&gt;
+
+      <span class="comment">{/* מספר הפריטים — מחושב, לא נשמר ב-State */}</span>
+      &lt;p&gt;סה״כ שירים ברשימה: {songs.length}&lt;/p&gt;
+
+      {songs.length === 0 ? (
+        &lt;p&gt;אין שירים להצגה&lt;/p&gt;
+      ) : (
+        &lt;<span class="fn">SongsManagementTable</span> songs={songs} onDeleteSong={handleDeleteSong} /&gt;
+      )}
+    &lt;/section&gt;
+  );
+}</pre>
+
+    <div class="callout good">
+      <strong>למה <code class="inline">setSongs((prevSongs) =&gt; ...)</code> ולא <code class="inline">setSongs(songs.filter(...))</code>?</strong>
+      הפונקציה מקבלת את הערך <em>העדכני ביותר</em> של ה-State. כשעובדים על העדכון הקודם (prev), לא נופלים בבעיה של "ערך ישן" אם קרו כמה עדכונים ברצף.
+    </div>
+
+    <div class="callout good">
+      <strong>למה מספר הפריטים הוא <code class="inline">songs.length</code> ולא State נפרד?</strong>
+      כי מספר הפריטים <em>נגזר</em> מהמערך. אם נשמור אותו ב-State נפרד, נצטרך לעדכן אותו בכל מקום — וזו דרך בטוחה לשכוח. כאן חישוב אוטומטי = תמיד נכון.
+    </div>
+
+    <div class="callout warn">
+      <strong>המדוע ל־<code class="inline">filter</code> ולא ל־<code class="inline">splice</code>:</strong>
+      <code class="inline">splice</code> משנה את המערך המקורי (mutation אסורה). <code class="inline">filter</code> מחזיר מערך <em>חדש</em> בלבד — React מזהה שינוי ומצייר מחדש את הטבלה.
+    </div>
+
+    <p style="margin-top:14px;">הזרימה כולה נראית כך:</p>
+    <div class="flow">
+      <span class="box">לחיצה על פח</span>
+      <span class="arrow">←</span>
+      <span class="box">onDeleteSong(id)</span>
+      <span class="arrow">←</span>
+      <span class="box">handleDeleteSong</span>
+      <span class="arrow">←</span>
+      <span class="box">setSongs(filter)</span>
+      <span class="arrow">←</span>
+      <span class="box">טבלה מצטיירת מחדש</span>
+    </div>
+  </section>
+
+  <!-- ===== שלב 6 ===== -->
+  <section class="step">
+    <h2><span class="num">6</span> קישור בתפריט וניווט לעמוד</h2>
+    <p class="why">הפרויקט הוא אפליקציית דף יחיד (SPA) בלי router. לכן הוספתי מצב פשוט: "home" או "manage".</p>
+    <div class="pathline">src/App.tsx</div>
+    <pre><span class="kw">const</span> [currentPage, setCurrentPage] = <span class="fn">useState</span>&lt;<span class="str">"home"</span> | <span class="str">"manage"</span>&gt;(<span class="str">"home"</span>);
+
+<span class="comment">{/* בחירת התוכן לפי העמוד הנוכחי */}</span>
+{currentPage === <span class="str">"manage"</span> ? (
+  &lt;main&gt;&lt;SongsManagementPage /&gt;&lt;/main&gt;
+) : (
+  &lt;main&gt;
+    <span class="comment">{/* …תוכן דף הבית הקיים… */}</span>
+  &lt;/main&gt;
+)}</pre>
+    <div class="pathline">src/components/layout/Navbar.tsx</div>
+    <pre><span class="comment">// הקישור החדש מתווסף למערך הקישורים</span>
+{ label: <span class="str">"ניהול שירים"</span>, href: <span class="str">"/songs/manage"</span> }
+
+<span class="comment">// ובלחיצה — טוען לעמוד הניהול בלי רענון דף</span>
+onClick={(event) =&gt; {
+  <span class="kw">if</span> (link.href === <span class="str">"/songs/manage"</span>) {
+    event.<span class="fn">preventDefault</span>();
+    <span class="fn">onNavigateManage</span>();
+  }
+}}</pre>
+    <div class="callout info">
+      <strong>למה לא להשתמש בספריית React Router?</strong>
+      לשלב הזה די בשני עמודים. ברגע שהפרויקט יגדל (עריכה, הוספה, חיפוש, תת-עמודים), כדאי לעבור ל־<code class="inline">react-router-dom</code>. עד אז — המצב הקל הזה עובד ומתאים.
+    </div>
+  </section>
+
+  <!-- ===== טבלת שיוך ===== -->
+  <section class="step">
+    <h2><span class="num">7</span> סיכום: מי אחראי על מה</h2>
+    <p class="why">זה מה שמבקשים בהפרדת אחריות — לכל קובץ יש עבודה אחת ברורה.</p>
+    <table class="map">
+      <thead>
+        <tr><th>אחריות</th><th>קובץ</th><th>מהות</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Types</td>
+          <td><code>src/types/song.ts</code></td>
+          <td>המבנה של שיר — מה הם השדות וסוגיהם</td>
+        </tr>
+        <tr>
+          <td>Mock Data</td>
+          <td><code>src/Data/songsMockData.ts</code></td>
+          <td>מערך קבוע של 6 שירים לדוגמה</td>
+        </tr>
+        <tr>
+          <td>Table Component</td>
+          <td><code>src/components/songs/SongsManagementTable.tsx</code></td>
+          <td>מציג את הנתונים בטבלה; מקבל Props</td>
+        </tr>
+        <tr>
+          <td>Page</td>
+          <td><code>src/pages/SongsManagementPage.tsx</code></td>
+          <td>שומר State, מחשב מספר, מבצע מחיקה</td>
+        </tr>
+        <tr>
+          <td>ניווט</td>
+          <td><code>src/App.tsx</code> + <code>src/components/layout/Navbar.tsx</code></td>
+          <td>מאפשר לעבור לעמוד הניהול מהתפריט</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== דגשים ===== -->
+  <section class="step">
+    <h2><span class="num">8</span> דגשים טכנולוגיים שנשמרו</h2>
+    <ul class="clean">
+      <li><strong>TypeScript</strong> בכל הפרויקט — עם טיפוס <code class="inline">Song</code> ושדרוג הפרופ: <code class="inline">songs: Song[]</code>.</li>
+      <li><strong>לא משנה State ישירות</strong> — תמיד דרך <code class="inline">setSongs</code>, ועם <code class="inline">filter</code> שמחזיר מערך חדש.</li>
+      <li><strong>לא שומרים מידע עודף</strong> — מספר הפריטים הוא <code class="inline">songs.length</code>, לא State.</li>
+      <li><strong>רשימה ריקה</strong> מוצגת בהודעה "אין שירים להצגה" במקום טבלה.</li>
+      <li><strong>רספונסיביות</strong>: ה־Table של shadcn עוטף את הטבלה בגולל אופקי; הכותרת והכפתור מתארגנים מחדש במסכים צרים.</li>
+      <li><strong>ללא מימוש</strong> של הוספה, עריכה, חיפוש, סינון או חיבור לשרת — כפי שנדרש בשלב הזה.</li>
+      <li><strong>בדיקות:</strong> <code class="inline">npx tsc -b</code> ו־<code class="inline">npx eslint</code> עברו נקי — אין שגיאות וגם לא אזהרות.</li>
+    </ul>
+    <div class="callout good">
+      <strong>מה קורה אחרי רענון?</strong>
+      ה-State מאותחל מחדש מ־<code class="inline">songsMockData</code> בכל טעינת עמוד. לכן השינויים נמחקים והנתונים המקוריים חוזרים — בדיוק כפי שהוסבר בתרגיל. זה ייפתר כשיהיה חיבור לשרת.
+    </div>
+  </section>
+
+  <footer class="note">
+    מדריך זה נוצר כחלק מפרויקט "ספריית השירים" · השוואה מהירה: בכל תקלה — קרא את הזרימה בסעיף 5, שם נמצא הלב.
+  </footer>
+</div>
+</body>
+</html>

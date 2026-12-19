@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ספריית השירים · 3 פלטות × 2 פריסות</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #e6e1d6;
+    font-family: 'Heebo', Arial, sans-serif;
+    color: #222; padding: 44px 18px 80px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-title { text-align: center; font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+  .page-sub { text-align: center; color: #6b6357; font-size: 15px; margin-bottom: 40px; }
+
+  .demo {
+    max-width: 1040px; margin: 0 auto 36px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 22px 50px -24px rgba(0,0,0,.4);
+  }
+  .demo-label {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 24px; font-size: 12.5px; font-weight: 800; letter-spacing: 1px;
+  }
+  .demo-label .num { font-family: 'Rubik'; font-size: 11px; opacity: .55; }
+
+  /* ── shared bits ── */
+  .demo nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 34px; font-size: 13px; }
+  .demo nav .brand { font-weight: 800; letter-spacing: .5px; display: flex; gap: 10px; align-items: center; }
+  .demo nav .mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 13px; }
+  .demo nav ul { display: flex; gap: 22px; list-style: none; }
+  .demo nav ul a { text-decoration: none; font-size: 12.5px; letter-spacing: .4px; }
+  .demo nav .fav { font-size: 11.5px; border-radius: 999px; padding: 5px 12px; }
+
+  .demo .hero { padding: 58px 34px 52px; text-align: center; }
+  .demo .eyebrow { font-family: 'Frank Ruhl Libre', serif; letter-spacing: 5px; font-size: 11px; font-weight: 700; display: block; margin-bottom: 14px; }
+  .demo h1 { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: clamp(34px, 5.6vw, 56px); line-height: 1.07; letter-spacing: -.5px; }
+  .demo .lede { max-width: 480px; margin: 16px auto 26px; font-size: 15px; line-height: 1.8; }
+  .demo .cta { display: inline-block; padding: 11px 28px; font-weight: 700; font-size: 13.5px; letter-spacing: .3px; border-radius: 3px; }
+
+  .demo .section-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 34px; margin-bottom: 22px; }
+  .demo .section-head h2 { font-family: 'Frank Ruhl Libre', serif; font-size: 26px; font-weight: 700; }
+  .demo .section-head a { font-size: 12.5px; text-decoration: none; letter-spacing: .3px; }
+  .demo .gallery { padding: 34px 34px 52px; }
+  .demo .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+
+  .demo .card { overflow: hidden; border-radius: 2px; }
+  .demo .thumb { height: 150px; display: grid; place-items: center; font-family: 'Frank Ruhl Libre', serif; font-size: 46px; font-weight: 900; letter-spacing: 2px; }
+  .demo .card-body { padding: 15px 17px 17px; }
+  .demo .card-title { font-family: 'Frank Ruhl Libre', serif; font-size: 20px; font-weight: 800; }
+  .demo .card-meta { font-size: 12.5px; margin-top: 2px; }
+  .demo .tag { display: inline-block; margin-top: 10px; font-size: 10px; letter-spacing: 1.2px; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+
+  /* ── index list layout ── */
+  .demo .list { padding: 0 34px 52px; }
+  .demo .row { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; gap: 20px; padding: 16px 4px; border-bottom: 1px solid; }
+  .demo .row:first-child { border-top: 1px solid; }
+  .demo .row .idx { font-family: 'Rubik'; font-size: 12px; font-weight: 700; letter-spacing: 1px; opacity: .55; }
+  .demo .row .cnt { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .demo .row .name { font-family: 'Frank Ruhl Libre', serif; font-size: 22px; font-weight: 800; }
+  .demo .row .performer { font-size: 13px; }
+  .demo .row .cat { font-size: 11px; letter-spacing: 1px; }
+
+  /* ════════════════════════════════════════════
+     A. PAPER · INK · MUSTARD
+     ════════════════════════════════════════════ */
+  .p-paper { background: #f6f2ea; color: #1f1c17; }
+  .p-paper .demo-label { background: #1f1c17; color: #c9972b; }
+  .p-paper nav { border-bottom: 1px solid #d9d1c3; background: #f9f6f0; }
+  .p-paper nav .mark { background: #1f1c17; color: #c9972b; }
+  .p-paper nav ul a { color: #6b6357; }
+  .p-paper nav ul a:hover { color: #1f1c17; }
+  .p-paper nav .fav { border: 1px solid #d9d1c3; color: #b07d12; }
+  .p-paper .hero { background: radial-gradient(circle at 50% 0%, #fbf8f2, #f6f2ea 65%); border-bottom: 1px solid #d9d1c3; }
+  .p-paper .eyebrow { color: #b07d12; }
+  .p-paper h1 { color: #1f1c17; }
+  .p-paper h1 em { font-style: normal; color: #c9972b; }
+  .p-paper .lede { color: #6b6357; }
+  .p-paper .cta { background: #1f1c17; color: #f6f2ea; }
+  .p-paper .cta:hover { background: #c9972b; color: #1f1c17; }
+  .p-paper .gallery, .p-paper .list { background: #f6f2ea; }
+  .p-paper .section-head h2 { color: #1f1c17; }
+  .p-paper .section-head a { color: #b07d12; }
+  .p-paper .card { background: #fff; border: 1px solid #e2dbcc; }
+  .p-paper .thumb { background: linear-gradient(150deg, #f3ebd8, #e6d8b8); color: #b07d12; border-bottom: 1px solid #e2dbcc; }
+  .p-paper .card-title { color: #1f1c17; }
+  .p-paper .card-meta { color: #6b6357; }
+  .p-paper .tag { color: #b07d12; background: rgba(201,151,43,.12); border: 1px solid rgba(201,151,43,.3); }
+  .p-paper .row { border-color: #d9d1c3; }
+  .p-paper .row .idx { color: #b07d12; }
+  .p-paper .row .name { color: #1f1c17; }
+  .p-paper .row .performer { color: #6b6357; }
+  .p-paper .row .cat { color: #b07d12; }
+
+  /* ════════════════════════════════════════════
+     B. FOREST · CREAM · TERRACOTTA
+     ════════════════════════════════════════════ */
+  .p-forest { background: #f2efe4; color: #21301f; }
+  .p-forest .demo-label { background: #23402f; color: #e8c9a0; }
+  .p-forest nav { border-bottom: 1px solid #d3d9c5; background: #f7f4e9; }
+  .p-forest nav .mark { background: #23402f; color: #e8c9a0; }
+  .p-forest nav ul a { color: #58654e; }
+  .p-forest nav ul a:hover { color: #23402f; }
+  .p-forest nav .fav { border: 1px solid #d3d9c5; color: #b55a25; }
+  .p-forest .hero { background: radial-gradient(circle at 50% 0%, #faf7ec, #f2efe4 65%); border-bottom: 1px solid #d3d9c5; }
+  .p-forest .eyebrow { color: #b55a25; }
+  .p-forest h1 { color: #21301f; }
+  .p-forest h1 em { font-style: normal; color: #c2662d; }
+  .p-forest .lede { color: #58654e; }
+  .p-forest .cta { background: #23402f; color: #f2efe4; }
+  .p-forest .cta:hover { background: #c2662d; color: #fff; }
+  .p-forest .gallery, .p-forest .list { background: #f2efe4; }
+  .p-forest .section-head h2 { color: #21301f; }
+  .p-forest .section-head a { color: #b55a25; }
+  .p-forest .card { background: #fbf9f1; border: 1px solid #d8ddcb; }
+  .p-forest .thumb { background: linear-gradient(150deg, #e2e7d4, #c9d3b6); color: #3d5a44; border-bottom: 1px solid #d8ddcb; }
+  .p-forest .card-title { color: #21301f; }
+  .p-forest .card-meta { color: #58654e; }
+  .p-forest .tag { color: #b55a25; background: rgba(194,102,45,.1); border: 1px solid rgba(194,102,45,.3); }
+  .p-forest .row { border-color: #d3d9c5; }
+  .p-forest .row .idx { color: #b55a25; }
+  .p-forest .row .name { color: #21301f; }
+  .p-forest .row .performer { color: #58654e; }
+  .p-forest .row .cat { color: #b55a25; }
+
+  /* ════════════════════════════════════════════
+     C. NIGHT · GOLD
+     ════════════════════════════════════════════ */
+  .p-night { background: #0f1a2a; color: #f4f1e8; }
+  .p-night .demo-label { background: #08111d; color: #d4af6a; }
+  .p-night nav { border-bottom: 1px solid #253348; background: #131f30; }
+  .p-night nav .mark { background: #d4af6a; color: #0f1a2a; }
+  .p-night nav ul a { color: #9fb0c4; }
+  .p-night nav ul a:hover { color: #f4f1e8; }
+  .p-night nav .fav { border: 1px solid #253348; color: #d4af6a; }
+  .p-night .hero { background: radial-gradient(circle at 50% 0%, #1a2a40, #0f1a2a 70%); border-bottom: 1px solid #253348; }
+  .p-night .eyebrow { color: #d4af6a; }
+  .p-night h1 { color: #f4f1e8; }
+  .p-night h1 em { font-style: normal; color: #d4af6a; }
+  .p-night .lede { color: #9fb0c4; }
+  .p-night .cta { background: #d4af6a; color: #0f1a2a; }
+  .p-night .cta:hover { background: #f4f1e8; }
+  .p-night .gallery, .p-night .list { background: #0f1a2a; }
+  .p-night .section-head h2 { color: #f4f1e8; }
+  .p-night .section-head a { color: #d4af6a; }
+  .p-night .card { background: #15233a; border: 1px solid #253348; }
+  .p-night .thumb { background: linear-gradient(150deg, #1c2f4a, #16263d); color: #d4af6a; border-bottom: 1px solid #253348; }
+  .p-night .card-title { color: #f4f1e8; }
+  .p-night .card-meta { color: #9fb0c4; }
+  .p-night .tag { color: #d4af6a; background: rgba(212,175,106,.1); border: 1px solid rgba(212,175,106,.3); }
+  .p-night .row { border-color: #253348; }
+  .p-night .row .idx { color: #d4af6a; }
+  .p-night .row .name { color: #f4f1e8; }
+  .p-night .row .performer { color: #9fb0c4; }
+  .p-night .row .cat { color: #d4af6a; }
+
+  @media (max-width: 640px) {
+    .demo nav { padding: 12px 18px; }
+    .demo nav ul { display: none; }
+    .demo .hero { padding: 42px 20px 38px; }
+    .demo .section-head, .demo .gallery, .demo .list { padding-left: 20px; padding-right: 20px; }
+    .demo .row { grid-template-columns: 26px 1fr; }
+    .demo .row .cat { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <h2 class="page-title">3 פלטות × 2 פריסות</h2>
+  <p class="page-sub">אותם שירים, אותו תוכן. בחרי את הפלטה שמדברת אליך, ואת הפריסה שמרגישה נכון. (הפריסה: כל פלטה מוצגת פעם בגלריה ופעם ברשימת אינדקס.)</p>
+
+  <!-- ═════════════ A. PAPER ═════════════ -->
+  <div class="demo p-paper">
+    <div class="demo-label"><span>A · נייר-ודיו-חרדל</span><span class="num">PALETTE 01</span></div>
+    <nav>
+      <div class="brand"><span class="mark">ש</span>ספריית השירים</div>
+      <ul><li><a href="#">בית</a></li><li><a href="#">כל השירים</a></li><li><a href="#">ניהול</a></li></ul>
+      <div class="fav">♡ 0</div>
+    </nav>
+    <header class="hero">
+      <span class="eyebrow">ספריית הניגונים</span>
+      <h1>כל הניגונים <em>במקום אחד</em></h1>
+      <p class="lede">שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים, מסודרים, ונגישים.</p>
+      <a href="#" class="cta">לכל השירים ←</a>
+    </header>
+    <div class="gallery">
+      <div class="section-head"><h2>השירים המומלצים</h2><a href="#">הצג הכל ←</a></div>
+      <div class="grid">
+        <article class="card"><div class="thumb">נ</div><div class="card-body"><div class="card-title">ניגון של שבת</div><div class="card-meta">אברהם פריד</div><span class="tag">ניגונים</span></div></article>
+        <article class="card"><div class="thumb">ב</div><div class="card-body"><div class="card-title">בשבילך בראתי</div><div class="card-meta">רפאל אוזן</div><span class="tag">מוזיקה חסידית</span></div></article>
+        <article class="card"><div class="thumb">ל</div><div class="card-body"><div class="card-title">להודות</div><div class="card-meta">אלחנן אלחדד</div><span class="tag">מוזיקה קצבית</span></div></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════ B. FOREST ═════════════ -->
+  <div class="demo p-forest">
+    <div class="demo-label"><span>B · יער-קרם-טרקוטה</span><span class="num">PALETTE 02</span></div>
+    <nav>
+      <div class="brand"><span class="mark">ש</span>ספריית השירים</div>
+      <ul><li><a href="#">בית</a></li><li><a href="#">כל השירים</a></li><li><a href="#">ניהול</a></li></ul>
+      <div class="fav">♡ 0</div>
+    </nav>
+    <header class="hero">
+      <span class="eyebrow">ספריית הניגונים</span>
+      <h1>כל הניגונים <em>במקום אחד</em></h1>
+      <p class="lede">שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים, מסודרים, ונגישים.</p>
+      <a href="#" class="cta">לכל השירים ←</a>
+    </header>
+    <div class="gallery">
+      <div class="section-head"><h2>השירים המומלצים</h2><a href="#">הצג הכל ←</a></div>
+      <div class="grid">
+        <article class="card"><div class="thumb">נ</div><div class="card-body"><div class="card-title">ניגון של שבת</div><div class="card-meta">אברהם פריד</div><span class="tag">ניגונים</span></div></article>
+        <article class="card"><div class="thumb">ב</div><div class="card-body"><div class="card-title">בשבילך בראתי</div><div class="card-meta">רפאל אוזן</div><span class="tag">מוזיקה חסידית</span></div></article>
+        <article class="card"><div class="thumb">ל</div><div class="card-body"><div class="card-title">להודות</div><div class="card-meta">אלחנן אלחדד</div><span class="tag">מוזיקה קצבית</span></div></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════ C. NIGHT ═════════════ -->
+  <div class="demo p-night">
+    <div class="demo-label"><span>C · לילה-זהב</span><span class="num">PALETTE 03</span></div>
+    <nav>
+      <div class="brand"><span class="mark">ש</span>ספריית השירים</div>
+      <ul><li><a href="#">בית</a></li><li><a href="#">כל השירים</a></li><li><a href="#">ניהול</a></li></ul>
+      <div class="fav">♡ 0</div>
+    </nav>
+    <header class="hero">
+      <span class="eyebrow">ספריית הניגונים</span>
+      <h1>כל הניגונים <em>במקום אחד</em></h1>
+      <p class="lede">שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים, מסודרים, ונגישים.</p>
+      <a href="#" class="cta">לכל השירים ←</a>
+    </header>
+    <div class="gallery">
+      <div class="section-head"><h2>השירים המומלצים</h2><a href="#">הצג הכל ←</a></div>
+      <div class="grid">
+        <article class="card"><div class="thumb">נ</div><div class="card-body"><div class="card-title">ניגון של שבת</div><div class="card-meta">אברהם פריד</div><span class="tag">ניגונים</span></div></article>
+        <article class="card"><div class="thumb">ב</div><div class="card-body"><div class="card-title">בשבילך בראתי</div><div class="card-meta">רפאל אוזן</div><span class="tag">מוזיקה חסידית</span></div></article>
+        <article class="card"><div class="thumb">ל</div><div class="card-body"><div class="card-title">להודות</div><div class="card-meta">אלחנן אלחדד</div><span class="tag">מוזיקה קצבית</span></div></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════ INDEX LAYOUT: PAPER ═════════════ -->
+  <div class="demo p-paper">
+    <div class="demo-label"><span>A · פריסת רשימת אינדקס</span><span class="num">LAYOUT · INDEX</span></div>
+    <nav>
+      <div class="brand"><span class="mark">ש</span>ספריית השירים</div>
+      <ul><li><a href="#">בית</a></li><li><a href="#">כל השירים</a></li><li><a href="#">ניהול</a></li></ul>
+      <div class="fav">♡ 0</div>
+    </nav>
+    <div class="list">
+      <div class="section-head" style="padding:0; margin-bottom:20px;"><h2>כל השירים באוסף</h2><a href="#"><span style="font-family:'Rubik'; font-size:12px;">4 שירים</span></a></div>
+      <div class="row"><span class="idx">01</span><div class="cnt"><span class="name">ניגון של שבת</span><span class="performer">אברהם פריד</span></div><span class="cat">ניגונים</span></div>
+      <div class="row"><span class="idx">02</span><div class="cnt"><span class="name">בשבילך בראתי</span><span class="performer">רפאל אוזן</span></div><span class="cat">מוזיקה חסידית</span></div>
+      <div class="row"><span class="idx">03</span><div class="cnt"><span class="name">להודות</span><span class="performer">אלחנן אלחדד · רפאל אוזן</span></div><span class="cat">מוזיקה קצבית</span></div>
+      <div class="row"><span class="idx">04</span><div class="cnt"><span class="name">מענדיס הארץ</span><span class="performer">מנדי גולדברג</span></div><span class="cat">מוזיקה חסידית</span></div>
+    </div>
+  </div>
+
+  <p class="page-sub" style="margin-top:10px;">הפריסה מוצגת כאן בפלטה A; היא תיראה זהה בכל פלטה. תגידי לי "A + כרטיסים" / "B + אינדקס" וכו' ואני ממשיכה לקוד.</p>
+
+</body>
+</html>

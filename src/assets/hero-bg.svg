@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="רקע מודרני לספריית ניגונים">
+  <defs>
+    <!-- גרדיאנט בסיס כהה -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f0c1a"/>
+      <stop offset="55%" stop-color="#18122b"/>
+      <stop offset="100%" stop-color="#221a3a"/>
+    </linearGradient>
+
+    <!-- גוש נוזלי ורוד-מגנטה -->
+    <radialGradient id="blob1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- גוש נוזלי זהב־ענבר -->
+    <radialGradient id="blob2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#d97706" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- גוש נוזלי טורקיז -->
+    <radialGradient id="blob3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#0d9488" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- גוש ורוד -->
+    <radialGradient id="blob4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#e11d48" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- טשטוש -->
+    <filter id="soften" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="soften2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+
+    <!-- טקסטורת רעש עדינה -->
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.05"/>
+      </feComponentTransfer>
+    </filter>
+
+    <!-- קו גל -->
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- רקע -->
+  <rect width="1600" height="600" fill="url(#bg)"/>
+
+  <!-- גושים מטושטשים -->
+  <g filter="url(#soften)">
+    <ellipse cx="1180" cy="180" rx="380" ry="300" fill="url(#blob1)"/>
+    <ellipse cx="360" cy="420" rx="420" ry="300" fill="url(#blob2)"/>
+    <ellipse cx="900" cy="560" rx="320" ry="220" fill="url(#blob3)"/>
+    <ellipse cx="1450" cy="480" rx="260" ry="220" fill="url(#blob4)"/>
+  </g>
+
+  <!-- נקודות אור עדינות -->
+  <g filter="url(#soften2)" opacity="0.7">
+    <circle cx="1250" cy="140" r="90" fill="#a855f7" fill-opacity="0.25"/>
+    <circle cx="420" cy="450" r="70" fill="#f59e0b" fill-opacity="0.20"/>
+  </g>
+
+  <!-- קוי גל דקים -->
+  <g fill="none" stroke="url(#wave)" stroke-width="1.5">
+    <path d="M-50 400 C 300 320, 600 480, 900 380 S 1400 260, 1650 340"/>
+    <path d="M-50 440 C 350 370, 650 520, 950 420 S 1420 310, 1650 380" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- רשת עדינה -->
+  <g stroke="#ffffff" stroke-opacity="0.025" stroke-width="1">
+    <path d="M0 100 H1600 M0 200 H1600 M0 300 H1600 M0 400 H1600 M0 500 H1600"/>
+    <path d="M200 0 V600 M400 0 V600 M600 0 V600 M800 0 V600 M1000 0 V600 M1200 0 V600 M1400 0 V600"/>
+  </g>
+
+  <!-- רעש -->
+  <rect width="1600" height="600" filter="url(#noise)" opacity="0.6"/>
+
+  <!-- הצללה בתחתית -->
+  <rect x="0" y="420" width="1600" height="180" fill="url(#bg)" opacity="0.25"/>
+</svg>

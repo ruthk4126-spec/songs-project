@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ספריית השירים · שלושה סגנונות חדשים</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700;800&family=Rubik:wght@400;500;700;900&family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d5cb; font-family: 'Heebo', Arial, sans-serif; color: #222; padding: 46px 16px 80px; -webkit-font-smoothing: antialiased; }
+  .page-title { text-align: center; font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+  .page-sub { text-align: center; color: #67604f; font-size: 15px; margin-bottom: 40px; max-width: 640px; margin-inline: auto; }
+  .demo { max-width: 1060px; margin: 0 auto 40px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 55px -26px rgba(0,0,0,.45); }
+  .demo-label { display: flex; align-items: center; justify-content: space-between; padding: 11px 26px; font-size: 12.5px; font-weight: 800; letter-spacing: 1px; }
+
+  /* ════════════════════════════════════════════════════
+     1. BENTO — בלוקים מודרניים
+     ════════════════════════════════════════════════════ */
+  .bento { background: #111114; color: #f0eef7; }
+  .bento .demo-label { background: #000; color: #b9a3ff; }
+  .bento .shell { padding: 20px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 130px; gap: 12px; }
+  .bento .tile { border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+  .bento .t-hero { grid-column: span 2; grid-row: span 2; background: linear-gradient(150deg, #6d28d9, #4c1d95); }
+  .bento .t-hero h1 { font-family: 'Rubik'; font-size: 38px; font-weight: 900; line-height: 1.0; letter-spacing: -1px; }
+  .bento .t-hero p { font-size: 13.5px; opacity: .8; margin-top: 10px; max-width: 240px; line-height: 1.6; }
+  .bento .t-hero .cta { align-self: flex-start; background: #fff; color: #2a1160; font-weight: 800; font-size: 12.5px; padding: 9px 20px; border-radius: 999px; }
+  .bento .t-stat { background: #1c1c22; border: 1px solid #27272f; }
+  .bento .t-stat .num { font-family: 'Rubik'; font-size: 34px; font-weight: 900; color: #b9a3ff; }
+  .bento .t-stat .lbl { font-size: 11px; letter-spacing: 2px; color: #8a8a99; text-transform: uppercase; }
+  .bento .t-song { background: #1c1c22; border: 1px solid #27272f; }
+  .bento .t-song .glyph { font-family: 'Rubik'; font-size: 30px; font-weight: 900; color: #c4b5fd; }
+  .bento .t-song .name { font-family: 'Rubik'; font-weight: 700; font-size: 15px; }
+  .bento .t-song .meta { font-size: 11.5px; color: #8a8a99; }
+  .bento .t-accent { background: #b9a3ff; color: #1a0e40; }
+  .bento .t-accent .big { font-family: 'Rubik'; font-weight: 900; font-size: 20px; line-height: 1.15; }
+
+  /* ════════════════════════════════════════════════════
+     2. RETRO POSTER — כרזת קונצרט
+     ════════════════════════════════════════════════════ */
+  .retro { background: #f2b705; color: #1c1206; }
+  .retro .demo-label { background: #1c1206; color: #f2b705; }
+  .retro .hero { position: relative; padding: 52px 34px 44px; overflow: hidden; text-align: center; border-bottom: 4px solid #1c1206; }
+  .retro .stripes { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(28,18,6,.07) 0 24px, transparent 24px 48px); }
+  .retro .hero > * { position: relative; }
+  .retro .tagline { display: inline-block; border: 3px solid #1c1206; padding: 5px 16px; font-weight: 900; font-size: 12px; letter-spacing: 3px; }
+  .retro h1 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(52px, 10vw, 92px); font-weight: 900; line-height: .92; letter-spacing: -2px; margin: 18px 0 10px; text-transform: none; }
+  .retro h1 .out { color: transparent; -webkit-text-stroke: 3px #1c1206; display: block; }
+  .retro .lede { font-size: 14.5px; font-weight: 700; max-width: 360px; margin: 14px auto 20px; line-height: 1.6; }
+  .retro .cta { display: inline-block; background: #1c1206; color: #f2b705; font-weight: 900; font-size: 14px; padding: 13px 30px; border-radius: 999px; letter-spacing: 1px; }
+  .retro .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-bottom: 4px solid #1c1206; }
+  .retro .band-card { padding: 26px 22px; border-left: 4px solid #1c1206; }
+  .retro .band-card:first-child { border-left: none; }
+  .retro .band-card .glyph { font-family: 'Frank Ruhl Libre', serif; font-size: 40px; font-weight: 900; color: #f2b705; background: #1c1206; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px; }
+  .retro .band-card .name { font-family: 'Frank Ruhl Libre', serif; font-size: 23px; font-weight: 900; line-height: 1.1; }
+  .retro .band-card .perf { font-size: 13px; font-weight: 700; margin-top: 3px; }
+  .retro .band-card .cat { display: inline-block; margin-top: 10px; font-size: 10.5px; font-weight: 900; letter-spacing: 2px; border-bottom: 2px solid #1c1206; }
+
+  /* ════════════════════════════════════════════════════
+     3. QUIET LUXURY — שקט יוקרתי
+     ════════════════════════════════════════════════════ */
+  .quiet { background: #fbfaf7; color: #1d1c1a; }
+  .quiet .demo-label { background: #f0eee8; color: #8a857a; border-bottom: 1px solid #e3e0d8; }
+  .quiet nav { display: flex; align-items: center; justify-content: space-between; padding: 26px 46px; border-bottom: 1px solid #e8e5dc; }
+  .quiet nav .brand { font-family: 'Frank Ruhl Libre', serif; font-size: 16px; letter-spacing: 3px; font-weight: 500; }
+  .quiet nav ul { display: flex; gap: 30px; list-style: none; font-size: 12px; letter-spacing: 1.5px; color: #8a857a; }
+  .quiet .hero { padding: 110px 46px 90px; text-align: center; }
+  .quiet .hero .kicker { font-size: 11px; letter-spacing: 5px; color: #a89e88; margin-bottom: 26px; display: block; }
+  .quiet h1 { font-family: 'David Libre', serif; font-weight: 400; font-size: clamp(40px, 7vw, 72px); line-height: 1.08; letter-spacing: 0; color: #1d1c1a; }
+  .quiet h1 em { font-style: italic; color: #8a7355; }
+  .quiet .lede { font-size: 15px; color: #8a857a; max-width: 420px; margin: 30px auto; line-height: 2; letter-spacing: .3px; }
+  .quiet .cta { display: inline-block; font-size: 12px; letter-spacing: 2.5px; color: #1d1c1a; border-bottom: 1px solid #1d1c1a; padding-bottom: 5px; margin-top: 10px; font-weight: 500; }
+  .quiet .hero-rule { width: 1px; height: 70px; background: #d8d4c8; margin: 50px auto 0; }
+  .quiet .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #e8e5dc; border-top: 1px solid #e8e5dc; border-bottom: 1px solid #e8e5dc; }
+  .quiet .cell { background: #fbfaf7; padding: 46px 30px; text-align: center; }
+  .quiet .cell .glyph { font-family: 'David Libre', serif; font-size: 32px; color: #b8ae98; margin-bottom: 20px; }
+  .quiet .cell .name { font-family: 'David Libre', serif; font-size: 23px; font-weight: 400; color: #1d1c1a; }
+  .quiet .cell .perf { font-size: 11.5px; letter-spacing: 1.5px; color: #8a857a; margin-top: 8px; text-transform: uppercase; }
+  .quiet .cell .cat { font-size: 10px; letter-spacing: 2px; color: #b0a68f; margin-top: 14px; }
+
+  @media (max-width: 700px) {
+    .bento .shell { grid-template-columns: repeat(2, 1fr); }
+    .bento .t-hero { grid-column: span 2; }
+    .quiet nav, .quiet .hero { padding-left: 22px; padding-right: 22px; }
+    .retro .band-card { border-left: none; border-top: 4px solid #1c1206; }
+    .retro .band-card:first-child { border-top: none; }
+  }
+</style>
+</head>
+<body>
+
+  <h2 class="page-title">שלושה סגנונות חדשים</h2>
+  <p class="page-sub">כל אחד עם שפה אחרת לגמרי. תגידי לי מה מדבר אליך — או מה לא — ואני מתקדמת לדף האמיתי.</p>
+
+  <!-- ═══════════ 1. BENTO ═══════════ -->
+  <div class="demo bento">
+    <div class="demo-label"><span>1 · בנטו — בלוקים מודרניים</span><span>MODERN BENTO</span></div>
+    <div class="shell">
+      <div class="tile t-hero">
+        <div>
+          <h1>כל הניגונים<br />במקום אחד</h1>
+          <p>שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים ומסודרים.</p>
+        </div>
+        <span class="cta">לכל השירים ←</span>
+      </div>
+      <div class="tile t-stat"><div class="num">6</div><div class="lbl">שירים</div></div>
+      <div class="tile t-stat"><div class="num">4</div><div class="lbl">מבצעים</div></div>
+      <div class="tile t-song"><div class="glyph">נ</div><div><div class="name">ניגון של שבת</div><div class="meta">אברהם פריד</div></div></div>
+      <div class="tile t-song"><div class="glyph">ב</div><div><div class="name">בשבילך בראתי</div><div class="meta">רפאל אוזן</div></div></div>
+      <div class="tile t-accent"><div class="big">השירים<br />המומלצים</div><div style="font-size:12px; font-weight:700;">גלריית האוסף ←</div></div>
+      <div class="tile t-song"><div class="glyph">ל</div><div><div class="name">להודות</div><div class="meta">אלחנן אלחדד</div></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2. RETRO POSTER ═══════════ -->
+  <div class="demo retro">
+    <div class="demo-label"><span>2 · רטרו-כרזה — דרמטי וחגיגי</span><span>RETRO POSTER</span></div>
+    <header class="hero">
+      <div class="stripes"></div>
+      <span class="tagline">ספריית הניגונים</span>
+      <h1>כל הניגונים<span class="out">במקום אחד</span></h1>
+      <p class="lede">שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים, מסודרים, ונגישים.</p>
+      <a href="#" class="cta">לכל השירים ←</a>
+    </header>
+    <div class="band">
+      <div class="band-card"><div class="glyph">נ</div><div class="name">ניגון של שבת</div><div class="perf">אברהם פריד</div><span class="cat">ניגונים</span></div>
+      <div class="band-card"><div class="glyph">ב</div><div class="name">בשבילך בראתי</div><div class="perf">רפאל אוזן</div><span class="cat">מוזיקה חסידית</span></div>
+      <div class="band-card"><div class="glyph">ל</div><div class="name">להודות</div><div class="perf">אלחנן אלחדד</div><span class="cat">מוזיקה קצבית</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 3. QUIET LUXURY ═══════════ -->
+  <div class="demo quiet">
+    <div class="demo-label"><span>3 · שקט-יוקרה — עיתונאי ומינימלי</span><span>QUIET LUXURY</span></div>
+    <nav>
+      <span class="brand">ספריית השירים</span>
+      <ul><li>בית</li><li>כל השירים</li><li>ניהול</li></ul>
+    </nav>
+    <header class="hero">
+      <span class="kicker">ספריית הניגונים</span>
+      <h1>כל הניגונים<br /><em>במקום אחד</em></h1>
+      <p class="lede">שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים, מסודרים, ונגישים לכל מי שאוהב לשיר.</p>
+      <a href="#" class="cta">לכל השירים</a>
+      <div class="hero-rule"></div>
+    </header>
+    <div class="grid">
+      <div class="cell"><div class="glyph">נ</div><div class="name">ניגון של שבת</div><div class="perf">אברהם פריד</div><div class="cat">ניגונים</div></div>
+      <div class="cell"><div class="glyph">ב</div><div class="name">בשבילך בראתי</div><div class="perf">רפאל אוזן</div><div class="cat">מוזיקה חסידית</div></div>
+      <div class="cell"><div class="glyph">ל</div><div class="name">להודות</div><div class="perf">אלחנן אלחדד</div><div class="cat">מוזיקה קצבית</div></div>
+    </div>
+  </div>
+
+  <p class="page-sub" style="margin-top:14px;">אמרי לי: "1", "2", "3", או "1 עם קצת מ-3" — ואני בונה את זה לעומק בכל האתר.</p>
+
+</body>
+</html>

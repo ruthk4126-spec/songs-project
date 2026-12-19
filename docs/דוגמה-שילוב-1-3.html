@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>שילוב: פחם-זהב + אורות זכוכית</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0c0a09; color: #f4ecdf;
+    font-family: 'Heebo', Arial, sans-serif;
+    line-height: 1.6; min-height: 100vh;
+  }
+
+  /* ── ניווט זכוכית דק ── */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(12,10,9,.72);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(201,162,75,.18);
+  }
+  nav .brand { display: flex; align-items: center; gap: 12px; }
+  nav .mark {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(201,162,75,.6);
+    box-shadow: 0 0 0 5px rgba(201,162,75,.06), inset 0 0 0 4px #0c0a09, inset 0 0 0 5px rgba(201,162,75,.4);
+    display: grid; place-items: center;
+    font-family: 'Frank Ruhl Libre', serif; font-weight: 900; color: #c9a24b; font-size: 15px;
+  }
+  nav .brand-name {
+    font-family: 'Frank Ruhl Libre', serif; font-size: 19px; font-weight: 700;
+    letter-spacing: .5px; color: #fbf5ea;
+  }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav ul a {
+    text-decoration: none; color: #b8a890; font-size: 14px; font-weight: 500;
+    letter-spacing: .5px; padding: 4px 0; position: relative; transition: color .25s;
+  }
+  nav ul a::after {
+    content: ''; position: absolute; bottom: -2px; right: 0; left: 0; height: 1px;
+    background: #c9a24b; transform: scaleX(0); transform-origin: right; transition: transform .3s;
+  }
+  nav ul a:hover { color: #e9d9b8; }
+  nav ul a:hover::after, nav ul a.active::after { transform: scaleX(1); }
+  nav ul a.active { color: #c9a24b; }
+  nav .fav {
+    display: flex; align-items: center; gap: 7px;
+    border: 1px solid rgba(201,162,75,.25); color: #c9a24b;
+    padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: rgba(201,162,75,.05);
+  }
+
+  /* ── Hero: פחם עמוק + אורות זוהרים ── */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 100px 40px 90px; text-align: center;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(201,162,75,.16), transparent 42%),
+      radial-gradient(circle at 82% 28%, rgba(139,92,246,.13), transparent 45%),
+      radial-gradient(circle at 55% 115%, rgba(56,189,248,.08), transparent 42%),
+      #0c0a09;
+  }
+  /* גרעיניות עדינה */
+  .hero::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .disc {
+    width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 26px;
+    border: 1px solid rgba(201,162,75,.55);
+    box-shadow: 0 0 0 9px rgba(201,162,75,.05), 0 0 42px rgba(201,162,75,.22), inset 0 0 0 5px #0c0a09, inset 0 0 0 6px rgba(201,162,75,.38);
+    animation: spin 22s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .eyebrow {
+    font-family: 'Frank Ruhl Libre', serif; color: #c9a24b;
+    letter-spacing: 7px; font-size: 12.5px; display: block; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Frank Ruhl Libre', serif; font-weight: 900;
+    font-size: clamp(40px, 7vw, 68px); line-height: 1.05; color: #fbf5ea; letter-spacing: -.5px;
+  }
+  h1 .glow {
+    display: block;
+    background: linear-gradient(110deg, #e8c877 10%, #c9a24b 40%, #b9a3ff 75%, #7fe3b8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 30px rgba(201,162,75,.25));
+  }
+  .lede {
+    color: #b8a890; font-size: 17px; max-width: 520px; margin: 22px auto 34px; line-height: 1.75;
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(120deg, #d4ac56, #c9a24b);
+    color: #14110f; font-weight: 800; font-size: 15px; letter-spacing: .5px;
+    padding: 14px 34px; border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(201,162,75,.5), 0 14px 40px -10px rgba(201,162,75,.55);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(201,162,75,.6), 0 20px 50px -10px rgba(201,162,75,.7); }
+
+  /* ── פס ערכים ── */
+  .stats {
+    display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+    max-width: 720px; margin: 0 auto; padding: 0 24px 10px;
+  }
+  .stats .item { text-align: center; padding: 0 34px; }
+  .stats .item + .item { border-right: 1px solid rgba(201,162,75,.18); }
+  .stats .num { font-family: 'Frank Ruhl Libre', serif; font-size: 30px; font-weight: 900; color: #e8c877; }
+  .stats .lbl { font-size: 12px; letter-spacing: 1.5px; color: #8f8069; text-transform: uppercase; }
+
+  /* ── גלריית כרטיסי זכוכית ── */
+  .gallery { max-width: 1040px; margin: 0 auto; padding: 60px 32px 90px; }
+  .gallery-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 30px; }
+  .gallery-head h2 { font-family: 'Frank Ruhl Libre', serif; font-size: 30px; font-weight: 700; color: #fbf5ea; }
+  .gallery-head a { color: #c9a24b; font-size: 13.5px; text-decoration: none; letter-spacing: .5px; font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+  .card {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    border: 1px solid rgba(201,162,75,.14);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 50px -28px rgba(0,0,0,.9);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,162,75,.4);
+    box-shadow: 0 30px 60px -26px rgba(0,0,0,.95), 0 0 40px -8px rgba(201,162,75,.18);
+  }
+  .thumb {
+    position: relative; height: 160px;
+    display: grid; place-items: center;
+    font-family: 'Frank Ruhl Libre', serif; font-size: 52px; color: rgba(232,200,119,.75);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(201,162,75,.16), transparent 55%),
+      linear-gradient(135deg, #221a13, #14100d);
+    border-bottom: 1px solid rgba(201,162,75,.12);
+  }
+  .thumb .heart {
+    position: absolute; top: 12px; left: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(12,10,9,.55); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.12);
+    display: grid; place-items: center; font-size: 14px; color: #a08f78;
+  }
+  .card-body { padding: 18px 20px 20px; }
+  .card-title { font-family: 'Frank Ruhl Libre', serif; font-size: 22px; font-weight: 700; color: #fbf5ea; }
+  .card-meta { font-size: 13.5px; color: #a08f78; margin-top: 3px; }
+  .tag {
+    display: inline-block; margin-top: 14px; font-size: 11px; letter-spacing: 1.5px;
+    color: #e8c877; background: rgba(201,162,75,.08);
+    border: 1px solid rgba(201,162,75,.3);
+    padding: 4px 11px; border-radius: 999px; font-weight: 700;
+  }
+
+  /* ── פוטר ── */
+  footer {
+    border-top: 1px solid rgba(201,162,75,.15); padding: 30px 40px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    background: #0a0807;
+  }
+  footer .name { font-family: 'Frank Ruhl Libre', serif; color: #c9a24b; font-size: 15px; }
+  footer .copy { color: #6b5f4d; font-size: 13px; letter-spacing: .3px; }
+
+  @media (max-width: 720px) {
+    nav { padding: 14px 20px; flex-wrap: wrap; gap: 10px; }
+    nav ul { gap: 16px; font-size: 13px; }
+    .hero { padding: 70px 22px 60px; }
+    .stats .item { padding: 0 20px; }
+    .gallery { padding: 44px 20px 70px; }
+    footer { padding: 24px 20px; justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">
+      <div class="mark">ש</div>
+      <span class="brand-name">ספריית השירים</span>
+    </div>
+    <ul>
+      <li><a href="#" class="active">בית</a></li>
+      <li><a href="#">כל השירים</a></li>
+      <li><a href="#">ניהול שירים</a></li>
+    </ul>
+    <div class="fav">♡ 0</div>
+  </nav>
+
+  <header class="hero">
+    <div class="disc"></div>
+    <span class="eyebrow">ספריית הניגונים</span>
+    <h1>כל הניגונים<span class="glow">במקום אחד</span></h1>
+    <p class="lede">שירים וניגונים עם מילות השיר, שם המבצע והקטגוריה — מרוכזים, מסודרים ונגישים לכל מי שאוהב לשיר.</p>
+    <a href="#" class="cta">לכל השירים ←</a>
+  </header>
+
+  <div class="stats">
+    <div class="item"><div class="num">6</div><div class="lbl">שירים</div></div>
+    <div class="item"><div class="num">4</div><div class="lbl">מבצעים</div></div>
+    <div class="item"><div class="num">3</div><div class="lbl">קטגוריות</div></div>
+  </div>
+
+  <section class="gallery">
+    <div class="gallery-head">
+      <h2>השירים המומלצים</h2>
+      <a href="#">הצג הכל ←</a>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">נ<span class="heart">♡</span></div>
+        <div class="card-body">
+          <div class="card-title">ניגון של שבת</div>
+          <div class="card-meta">אברהם פריד</div>
+          <span class="tag">ניגונים</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">ב<span class="heart">♡</span></div>
+        <div class="card-body">
+          <div class="card-title">בשבילך בראתי</div>
+          <div class="card-meta">רפאל אוזן</div>
+          <span class="tag">מוזיקה חסידית</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">ל<span class="heart">♡</span></div>
+        <div class="card-body">
+          <div class="card-title">להודות</div>
+          <div class="card-meta">אלחנן אלחדד</div>
+          <span class="tag">מוזיקה קצבית</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">מ<span class="heart">♡</span></div>
+        <div class="card-body">
+          <div class="card-title">מענדיס הארץ</div>
+          <div class="card-meta">מנדי גולדברג</div>
+          <span class="tag">מוזיקה חסידית</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <span class="name">ספריית השירים</span>
+    <span class="copy">© 2026 ספריית השירים · כל הזכויות שמורות</span>
+  </footer>
+
+</body>
+</html>
